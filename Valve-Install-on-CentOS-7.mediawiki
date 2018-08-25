@@ -33,7 +33,7 @@
 *** labelIndex
 *** imageIndex
 ** In /usr/share/tomcat/webapps/Valve3/config, rename dist-data.config to data.config and edit.
-* Install and configure VDX from https://github.com/usgs/vsc-vdx
+* Install and configure VDX 
 ** Install mariadb
 *** yum install mariadb-server
 *** systemctl start mariadb
@@ -41,7 +41,7 @@
 ** Configure mariadb
 *** mysql -u root -p
 *** grant all on `v3\_%`.* to 'vdx'@'localhost' identified by 'vdx';
-** Obtain vdx package from https://github.com/usgs/vsc-vdx/releases
+** Obtain vdx package from [[https://github.com/usgs/vsc-vdx/releases]]
 *** Or, from Eclipse, run build.xml with dist target. This will create dist/vdx-bin.tar.gz
 ** Untar vdx-bin.tar.gz into /opt/vdx and configure
 *** Copy dist-VDX.config to config/VDX.config
@@ -70,6 +70,6 @@
 **** ps -efwww | grep vdx
 **** and look at /opt/vdx/log/vdx.log
 ** Note, Valve can connect to multiple VDX
-* See https://github.com/usgs/vsc-vdx for VDX data import configurations
+* See [[https://github.com/usgs/vsc-vdx]] for VDX data import configurations
 
 
