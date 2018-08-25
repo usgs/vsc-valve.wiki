@@ -1,1 +1,1 @@
-Welcome to the vsc-valve wiki!
+[Valve Install on CentOS 7](https://github.com/usgs/vsc-valve/wiki/Valve-Install-on-CentOS-7)
