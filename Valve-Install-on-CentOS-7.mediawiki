@@ -38,3 +38,6 @@
 *** yum install mariadb-server
 *** systemctl start mariadb
 *** systemctl enable mariadb
+** Configure mariadb
+*** mysql -u root -p
+*** grant all on `v3\_%`.* to 'vdx'@'localhost' identified by 'vdx';
