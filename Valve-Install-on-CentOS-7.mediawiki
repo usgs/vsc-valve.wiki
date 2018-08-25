@@ -13,3 +13,9 @@
 ** Make sure tomcat is running (e.g. http://localhost:8080)
 * Install Valve
 ** Easy way is to deploy through manager app (under Deploy -> WAR file to deploy)
+*** War file is at https://github.com/usgs/vsc-valve/releases
+** Or you can build from scratch and install manually:
+*** From Eclipse project, run build.xml file with dist target.  This will create dist/valve3-bin.tar.gz. 
+*** Untar valve3-bin.tar.gz into /usr/share/tomcat/webapps
+*** Ensure tomcat user owns the data and img directories
+** You should now see Valve3 under Manager App.
