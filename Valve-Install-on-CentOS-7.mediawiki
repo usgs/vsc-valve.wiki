@@ -41,3 +41,35 @@
 ** Configure mariadb
 *** mysql -u root -p
 *** grant all on `v3\_%`.* to 'vdx'@'localhost' identified by 'vdx';
+** Obtain vdx package from https://github.com/usgs/vsc-vdx/releases
+*** Or, from Eclipse, run build.xml with dist target. This will create dist/vdx-bin.tar.gz
+** Untar vdx-bin.tar.gz into /opt/vdx and configure
+*** Copy dist-VDX.config to config/VDX.config
+**** In config/VDX.config edit Vdx.url to specify user and password (vdx and vdx)
+*** Copy dist-vdx.sh to bin/vdx.sh
+**** Edit VDX and LOG variables up top, e.g.:
+***** VDX=/opt/vdx
+***** LOG=/opt/vdx/log/vdx.log
+*** Copy dist-vdxSources.config to config/vdxSources.config and edit
+** Create the root database
+*** cd /opt/vdx
+*** java -cp lib/vdx.jar gov.usgs.volcanoes.vdx.db.VDXDatabase -c config/VDX.config -a createvdx
+** chmod +x bin/vdx.sh
+** dos2unix bin/vdx.sh
+*** yum install dos2unix if dos2unix not found
+** Edit bin/vdx.sh to cd into $VDX/config (needs to be in same dir as VDX.config when starting)
+** Test start up script:
+*** cd ~vdx/bin
+*** ./vdx.sh start
+*** Check logs (/opt/vdx/log/vdx.log); fix issues
+** Configure VDX to start on boot:
+*** Create /etc/systemd/system/vdx.service
+*** systemctl daemon-reload
+*** systemctl enable vdx
+*** reboot and see if vdx is running
+**** ps -efwww | grep vdx
+**** and look at /opt/vdx/log/vdx.log
+** Note, Valve can connect to multiple VDX
+* See https://github.com/usgs/vsc-vdx for VDX data import configurations
+
+
