@@ -27,7 +27,7 @@ Add to /usr/share/tomcat/conf/tomcat-users.xml (replace xxx with login and yyy w
 <user username="xxx" password="yyy" roles="valve-user"/>
 <role rolename="valve-user"/> 
 </pre>
-Restart tomcat: 
+Restart tomcat (as root): 
 <pre>
 systemctl restart tomcat
 </pre>
