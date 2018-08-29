@@ -1,5 +1,6 @@
 Add to /usr/share/tomcat/webapps/Valve3/WEB-INF/web.xml (before the closing </webapp>):
-<code>
+
+<pre>
  <security-constraint>
     <web-resource-collection>
       <web-resource-name>ApplicationContent</web-resource-name>
@@ -19,13 +20,14 @@ Add to /usr/share/tomcat/webapps/Valve3/WEB-INF/web.xml (before the closing </we
     <auth-method>BASIC</auth-method>
     <realm-name>SecuredApp</realm-name>
   </login-config>
-</code>
+</pre>
+
 Add to /usr/share/tomcat/conf/tomcat-users.xml (replace xxx with login and yyy with password):
-<code>
+<pre>
 <user username="xxx" password="yyy" roles="valve-user"/>
 <role rolename="valve-user"/> 
-</code>
+</pre>
 Restart tomcat: 
-
+<pre>
 systemctl restart tomcat
-
+</pre>
